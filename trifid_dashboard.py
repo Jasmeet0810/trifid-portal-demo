@@ -27,7 +27,7 @@ labels = {
 }
 for column, (metric, label) in zip(st.columns(len(labels)), labels.items()):
     big = totals[metric] >= 100_000
-    column.metric(label, f"{totals[metric] / 1000:,.1f}K" if big else show(metric, totals[metric]))
+    column.metric(label, f"{totals[metric] / 1000:,.0f}K" if big else show(metric, totals[metric]))
 
 st.subheader("Ask about the campaign")
 question = st.text_input(
